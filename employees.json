@@ -1,0 +1,343 @@
+[
+{
+"Storyadvenure": {
+"Storytitle": "Journey to Mars",
+"content": [
+{
+"Storyimage": [
+"Reverence_LEEQRM8GZ_Pgw7gYTE6.webp",
+"Quell_ZAnJTzRX63_zmcihCIM9.webp"
+],
+"Paragraph": [
+"It was a bright day on Mars...",
+"The crew prepared for their journey..."
+],
+"_id": "666d6b07b9c7611ba9986a44"
+},
+{
+"Storyimage": [
+"Unruffled_8d7KCZQ8L_kEd5rBnpv.webp"
+],
+"Paragraph": [
+"As they traveled further, the landscape changed..."
+],
+"_id": "666d6b07b9c7611ba9986a45"
+}
+]
+},
+"_id": "666d6b07b9c7611ba9986a43",
+"Title": "The Adventures of Space",
+"Image": [
+"Unruffled_8d7KCZQ8L_kEd5rBnpv.webp",
+"The_Galactic_Time_Travelers_qOkLSv4b3_ymILsz5_a.png"
+],
+"Status": "Published",
+"Wordexplore": [
+{
+"Storytitle": "Mars",
+"Storyttext": "The red planet",
+"Storyimage": [
+"Quell_ZAnJTzRX63_zmcihCIM9.webp"
+],
+"Storyitext": "A planet in our solar system",
+"Synonyms": "Red Planet, Ares",
+"Antonyms": "Earth",
+"Noun": "Mars",
+"_id": "666d6b07b9c7611ba9986a46"
+},
+{
+"Storytitle": "Spaceship",
+"Storyttext": "A vehicle for traveling in space",
+"Storyimage": [
+"The_Galactic_Time_Travelers_qOkLSv4b3_ymILsz5_a.png"
+],
+"Storyitext": "Used for space exploration",
+"Synonyms": "Spacecraft, Shuttle",
+"Antonyms": "Car",
+"Noun": "Spaceship",
+"_id": "666d6b07b9c7611ba9986a47"
+}
+],
+"Brainquest": [
+{
+"Question": "What is the fourth planet from the sun?",
+"Option": [
+"Earth",
+"Venus",
+"Mars",
+"Jupiter"
+],
+"Answer": "Mars",
+"_id": "666d6b07b9c7611ba9986a48"
+},
+{
+"Question": "What is used to travel in space?",
+"Option": [
+"Car",
+"Airplane",
+"Spaceship",
+"Bicycle"
+],
+"Answer": "Spaceship",
+"_id": "666d6b07b9c7611ba9986a49"
+}
+],
+"__v": 0
+},
+{
+"Storyadvenure": {
+"Storytitle": "The Unknown Nebula",
+"content": [
+{
+"Storyimage": [
+"DALLÃ__E_2024-02-17_20.43.45_-_A_gentle_and_educational_scene_for_young_children__depicting_a_classroom_setting_where_a_group_of_students_are_sitting_cross-legged_on_the_floor__all__8u_kG5U_e__ebGChAQ-q.webp",
+"Covert_i1ckRj6D5_RB0b_jUoe.webp"
+],
+"Paragraph": [
+"The nebula shimmered with mysterious colors...",
+"The crew was in awe of the sight..."
+],
+"_id": "666d7e04b9c7611ba9986a4c"
+},
+{
+"Storyimage": [
+"DALLÃ__E_2024-05-18_07.35.35_-_A_vibrant_and_bustling_scene_in_Ancient_China__showcasing_a_grand_empire_with_breathtaking_palaces_and_bustling_markets._The_landscape_includes_the_mi_uG3s_3MXp_ckDCGmIx3.webp"
+],
+"Paragraph": [
+"As they approached, strange signals were detected..."
+],
+"_id": "666d7e04b9c7611ba9986a4d"
+}
+]
+},
+"_id": "666d7e04b9c7611ba9986a4b",
+"Title": "Galactic Mysteries",
+"Image": [
+"DALLÃ__E_2024-02-17_20.51.24_-_A_compelling_scene_for_young_children__showing_a_young_boy_at_the_beach__holding_a_magnifying_glass_and_examining_a_shell_closely._As_he_looks_through_x4qOdKNiO_dxE60XAy3.webp",
+"Covert_i1ckRj6D5_RB0b_jUoe.webp"
+],
+"Status": "In Progress",
+"Wordexplore": [
+{
+"Storytitle": "Nebula",
+"Storyttext": "A cloud of gas and dust in space",
+"Storyimage": [
+"DALLÃ__E_2024-05-18_07.35.35_-_A_vibrant_and_bustling_scene_in_Ancient_China__showcasing_a_grand_empire_with_breathtaking_palaces_and_bustling_markets._The_landscape_includes_the_mi_uG3s_3MXp_ckDCGmIx3.webp"
+],
+"Storyitext": "Often a stellar nursery",
+"Synonyms": "Cloud, Mist",
+"Antonyms": "Void",
+"Noun": "Nebula",
+"_id": "666d7e04b9c7611ba9986a4e"
+},
+{
+"Storytitle": "Astronaut",
+"Storyttext": "A person who travels in space",
+"Storyimage": [
+"DALLÃ__E_2024-02-17_20.43.45_-_A_gentle_and_educational_scene_for_young_children__depicting_a_classroom_setting_where_a_group_of_students_are_sitting_cross-legged_on_the_floor__all__8u_kG5U_e__ebGChAQ-q.webp",
+"Covert_i1ckRj6D5_RB0b_jUoe.webp"
+],
+"Storyitext": "Trained for space missions",
+"Synonyms": "Cosmonaut, Spaceman",
+"Antonyms": "Civilian",
+"Noun": "Astronaut",
+"_id": "666d7e04b9c7611ba9986a4f"
+}
+],
+"Brainquest": [
+{
+"Question": "What is a nebula?",
+"Option": [
+"A planet",
+"A star",
+"A cloud of gas and dust",
+"A moon"
+],
+"Answer": "A cloud of gas and dust",
+"_id": "666d7e04b9c7611ba9986a50"
+},
+{
+"Question": "Who travels in space?",
+"Option": [
+"Pilot",
+"Astronaut",
+"Engineer",
+"Doctor"
+],
+"Answer": "Astronaut",
+"_id": "666d7e04b9c7611ba9986a51"
+}
+],
+"__v": 0
+},
+{
+"Storyadvenure": {
+"Storytitle": "First Contact",
+"content": [
+{
+"Storyimage": [
+"DALLÃ__E_2024-05-16_20.13.10_-_An_ancient_Roman_emperor_stands_before_a_grand__bustling_forum__surrounded_by_citizens_and_scholars__holding_a_scroll._In_the_background__majestic_mar_5frzfR8lu_JiP7chQwsf.webp",
+"DALLÃ__E_2024-02-17_20.43.45_-_A_gentle_and_educational_scene_for_young_children__depicting_a_classroom_setting_where_a_group_of_students_are_sitting_cross-legged_on_the_floor__all__8u_kG5U_e_BEOThEXd_.webp"
+],
+"Paragraph": [
+"The crew's instruments detected an alien signal...",
+"They prepared for the first encounter..."
+],
+"_id": "666d7ebcb9c7611ba9986a54"
+},
+{
+"Storyimage": [
+"DALLÃ__E_2024-05-18_07.43.38_-_At_dawn__a_young_scholar_named_Lin_stands_confidently_before_the_emperor_and_the_court__holding_the_final_riddle_s_answer._The_atmosphere_is_thick_wit_THd_FWCr8_DFMiUAsSH.webp"
+],
+"Paragraph": [
+"The aliens appeared friendly, but cautious..."
+],
+"_id": "666d7ebcb9c7611ba9986a55"
+}
+]
+},
+"_id": "666d7ebcb9c7611ba9986a53",
+"Title": "Alien Encounters",
+"Image": [
+"DALLÃ__E_2024-02-17_20.51.24_-_A_compelling_scene_for_young_children__showing_a_young_boy_at_the_beach__holding_a_magnifying_glass_and_examining_a_shell_closely._As_he_looks_through_x4qOdKNiO_WAGGsWmk7.webp",
+"DALLÃ__E_2024-02-17_20.43.45_-_A_gentle_and_educational_scene_for_young_children__depicting_a_classroom_setting_where_a_group_of_students_are_sitting_cross-legged_on_the_floor__all__8u_kG5U_e_BEOThEXd_.webp"
+],
+"Status": "Draft",
+"Wordexplore": [
+{
+"Storytitle": "Alien",
+"Storyttext": "A being from another planet",
+"Storyimage": [
+"DALLÃ__E_2024-05-16_20.13.10_-_An_ancient_Roman_emperor_stands_before_a_grand__bustling_forum__surrounded_by_citizens_and_scholars__holding_a_scroll._In_the_background__majestic_mar_5frzfR8lu_JiP7chQwsf.webp"
+],
+"Storyitext": "Not from Earth",
+"Synonyms": "Extraterrestrial, ET",
+"Antonyms": "Human",
+"Noun": "Alien",
+"_id": "666d7ebcb9c7611ba9986a56"
+},
+{
+"Storytitle": "Spacesuit",
+"Storyttext": "A suit designed for space travel",
+"Storyimage": [
+"Picture_6_RyETALGgt_IDnpM5WSg.png"
+],
+"Storyitext": "Protects astronauts",
+"Synonyms": "Space armor, EVA suit",
+"Antonyms": "Regular clothes",
+"Noun": "Spacesuit",
+"_id": "666d7ebcb9c7611ba9986a57"
+}
+],
+"Brainquest": [
+{
+"Question": "What is an alien?",
+"Option": [
+"A human",
+"A planet",
+"A being from another planet",
+"A star"
+],
+"Answer": "A being from another planet",
+"_id": "666d7ebcb9c7611ba9986a58"
+},
+{
+"Question": "What do astronauts wear in space?",
+"Option": [
+"Spacesuit",
+"Uniform",
+"Casual clothes",
+"Armor"
+],
+"Answer": "Spacesuit",
+"_id": "666d7ebcb9c7611ba9986a59"
+}
+],
+"__v": 0
+},
+{
+"Storyadvenure": {
+"Storytitle": "Across the Milky Way",
+"content": [
+{
+"Storyimage": [
+"DALLÃ__E_2024-02-16_15.54.07_-_A_clear__bubbling_brook_winding_through_a_serene_landscape__with_water_flowing_over_rocks_and_pebbles__creating_a_series_of_small__lively_whirlpools.__kYCC-ptCt_ciOEch07lH.webp",
+"Disclose_gLZi3nImNx_Z7Q7ZjpIU.webp"
+],
+"Paragraph": [
+"The spacecraft set off on its long journey across the galaxy...",
+"Stars whizzed past as the crew marveled at the beauty of the Milky Way..."
+],
+"_id": "666d7fbfb9c7611ba9986a5c"
+},
+{
+"Storyimage": [
+"Picture_6_RyETALGgt_ejuzneaJB.png"
+],
+"Paragraph": [
+"They encountered a supernova explosion, which was both terrifying and magnificent..."
+],
+"_id": "666d7fbfb9c7611ba9986a5d"
+}
+]
+},
+"_id": "666d7fbfb9c7611ba9986a5b",
+"Title": "Voyage to the Stars",
+"Image": [
+"DALLÃ__E_2024-05-18_07.48.32_-_Lin_stands_atop_the_ancient_walls_of_the_empire__gazing_out_over_the_lands_he_helped_save._The_scene_captures_the_serene_aftermath_of_restored_peace.__a37UfkPHH_XVM6Roppf.webp",
+"Vigilance_CFCYYBZdJ_pU1nOcy1J.webp"
+],
+"Status": "Completed",
+"Wordexplore": [
+{
+"Storytitle": "Galaxy",
+"Storyttext": "A massive system of stars, stellar remnants, interstellar gas, and dark matter",
+"Storyimage": [
+"DALLÃ__E_2024-02-16_15.59.56_-_A_narrow__dimly_lit_alleyway_between_two_old__neglected_buildings._The_walls_are_peeling_and_stained__with_graffiti_scattered_across_them._Trash_is_st_7HvBNVXC5q_yedwr8-g_z.webp"
+],
+"Storyitext": "Contains billions of stars",
+"Synonyms": "Star system, Milky Way",
+"Antonyms": "Void",
+"Noun": "Galaxy",
+"_id": "666d7fbfb9c7611ba9986a5e"
+},
+{
+"Storytitle": "Supernova",
+"Storyttext": "A powerful and luminous explosion of a star",
+"Storyimage": [
+"Vigilance_CFCYYBZdJ_pU1nOcy1J.webp"
+],
+"Storyitext": "Occurs at the end of a star's life cycle",
+"Synonyms": "Star explosion, Stellar explosion",
+"Antonyms": "Stellar birth",
+"Noun": "Supernova",
+"_id": "666d7fbfb9c7611ba9986a5f"
+}
+],
+"Brainquest": [
+{
+"Question": "What is a galaxy?",
+"Option": [
+"A planet",
+"A moon",
+"A massive system of stars",
+"A comet"
+],
+"Answer": "A massive system of stars",
+"_id": "666d7fbfb9c7611ba9986a60"
+},
+{
+"Question": "What is a supernova?",
+"Option": [
+"A new star",
+"A black hole",
+"A star explosion",
+"A comet impact"
+],
+"Answer": "A star explosion",
+"_id": "666d7fbfb9c7611ba9986a61"
+}
+],
+"__v": 0
+}
+]

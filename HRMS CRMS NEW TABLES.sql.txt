@@ -1,0 +1,531 @@
+//My SQL Version
+mysql  Ver 8.0.43 for Win64 on x86_64 (MySQL Community Server - GPL)
+
+//Username and password
+mysql -uhrmsuser -phrms1234
+
+//DB-name
+hrms_db
+
+------------------------------------------
+
+
+
+
+CREATE TABLE HR_OFFICES_LOCATION (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name varchar(200) NOT NULL,
+    city VARCHAR(100) NOT NULL,  
+    state VARCHAR(100) NOT NULL,
+    country VARCHAR(100) NOT NULL,
+    full_address VARCHAR(255) NOT NULL,
+    pincode VARCHAR(20) NOT NULL,
+    latitude DECIMAL(13, 7),
+    longitude DECIMAL(13, 7)
+) ENGINE=InnoDB;
+ 
+
+CREATE TABLE HR_DEPARTMENT (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+INSERT INTO HR_DEPARTMENT (name) VALUES 
+('IT'),
+('Finance'),
+('HR'),
+('Marketing'),
+('Operations');
+
+
+CREATE TABLE HR_DESIGNATION (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+
+INSERT INTO HR_DESIGNATION (name) VALUES
+('Software Engineer'),
+('Team Lead'),
+('Manager'),
+('HR Executive'),
+('Accountant');
+('MERN Developer')
+
+
+
+CREATE TABLE HR_EMPLOYEE_ROLE (
+    role_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    role_name VARCHAR(250) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+INSERT INTO HR_EMPLOYEE_ROLE (role_name) VALUES
+('ADMIN'),
+('HR'),
+('MANAGER'),
+('EMPLOYEE'),
+('FINANCE');
+
+
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_MASTER (
+    employee_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_code VARCHAR(35) NOT NULL UNIQUE,
+    employee_mobile_number CHAR(15) NOT NULL UNIQUE,
+    alternate_mobile_number CHAR(15),
+
+    first_name VARCHAR(100) NOT NULL,
+    middle_name VARCHAR(100),
+    last_name VARCHAR(100) NOT NULL,
+
+    gender ENUM('M', 'F') NOT NULL,
+
+    birth_place VARCHAR(100),
+    date_of_birth DATE NOT NULL,
+    age INT NOT NULL,
+
+    blood_group VARCHAR(10),
+    marital_status ENUM('SINGLE', 'MARRIED') NOT NULL,
+    spouse_name VARCHAR(100),
+
+    aadhaar_number VARCHAR(20) NOT NULL UNIQUE,
+    pan_number VARCHAR(20) NOT NULL UNIQUE,
+    personal_email VARCHAR(255) NOT NULL UNIQUE,
+    alternative_email VARCHAR(255),
+
+    nationality VARCHAR(50) NOT NULL, 
+    religion VARCHAR(50),
+    hobbies TEXT,
+    university_name TEXT,
+    
+
+    current_full_address TEXT NOT NULL,
+    current_city VARCHAR(100) NOT NULL,
+    current_district VARCHAR(100) NOT NULL,
+    current_state VARCHAR(100) NOT NULL,
+    current_country VARCHAR(100) NOT NULL,
+    current_pin_code VARCHAR(10) NOT NULL,
+
+    permanent_full_address TEXT,
+    permanent_city VARCHAR(100) ,
+    permanent_district VARCHAR(100) ,
+    permanent_state VARCHAR(100) ,
+    permanent_country VARCHAR(100),
+    permanent_pin_code VARCHAR(10),
+
+    emergency_contact_name1 VARCHAR(100) NOT NULL,
+    emergency_contact_relationship1 VARCHAR(100) NOT NULL,
+    emergency_contact_number1 VARCHAR(15) NOT NULL,
+    
+    emergency_contact_name2 VARCHAR(100),// this is optional
+    emergency_contact_relationship2 VARCHAR(100),
+    emergency_contact_number2 VARCHAR(15),
+
+    is_active BOOLEAN DEFAULT FALSE,
+    
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+)ENGINE=InnoDB;
+
+
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_EMPLOYMENT_DETAILS (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+   employee_id BIGINT NOT NULL,
+   
+    date_of_joining DATE NOT NULL,  
+
+    department_id INT NOT NULL,
+    designation_id INT NOT NULL,    
+    reporting_location INT NOT NULL,
+    role_id BIGINT NOT NULL,
+
+    employment_type ENUM('FULL_TIME', 'PART_TIME', 'INTERN') NOT NULL,
+    work_location_type ENUM('ONSITE', 'REMOTE', 'HYBRID'),
+
+
+
+    probation_period_days INT,
+    probation_start_date DATE,
+    probation_end_date DATE,
+    probation_confirmation_status ENUM('Pending', 'Confirmed', 'Rejected', 'Extended', 'In_Review') DEFAULT 'Pending',
+    confirmation_date DATE,
+    is_probation BOOLEAN DEFAULT TRUE,
+    is_confirmed_employee BOOLEAN DEFAULT FALSE,
+
+
+    verification_status ENUM('Pending', 'In_Review', 'Approved', 'Rejected') DEFAULT 'Pending',
+
+
+    official_email VARCHAR(255) UNIQUE,
+
+    previous_experience DECIMAL(5,2), -- years/months before joining
+    tenure_with_digicomm DECIMAL(5,2), -- current company
+    overall_experience DECIMAL(5,2), -- total experience
+
+
+    salary_structure_id BIGINT,
+    ctc_amount DECIMAL(12,2),
+    payroll_status ENUM('Pending','Active','Hold') DEFAULT 'Pending',
+    pf_number VARCHAR(50),
+    esi_number VARCHAR(50),
+
+
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id),
+    FOREIGN KEY (department_id) REFERENCES HR_DEPARTMENT(id),
+    FOREIGN KEY (designation_id) REFERENCES HR_DESIGNATION(id),
+    FOREIGN KEY (reporting_location) REFERENCES HR_OFFICES_LOCATION(id),
+    FOREIGN KEY (role_id) REFERENCES HR_EMPLOYEE_ROLE(role_id)
+
+) ENGINE=InnoDB;
+
+ 
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_STATUS_HISTORY (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employment_detail_id BIGINT NOT NULL,
+    status ENUM('On_Progress','Active','On_Notice','Resigned','Terminated','Retired') NOT NULL,
+    change_date DATE NOT NULL,
+    reason VARCHAR(255),
+    updated_by BIGINT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (employment_detail_id) REFERENCES HR_EMPLOYEE_EMPLOYMENT_DETAILS(id),
+    FOREIGN KEY (updated_by) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+) ENGINE=InnoDB;
+
+
+ 
+
+
+
+CREATE TABLE HR_EMPLOYEE_PASSPORT_DETAILS (
+    passport_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    passport_number VARCHAR(20) UNIQUE NOT NULL,
+    place_of_issue VARCHAR(100),
+    date_of_issue DATE,
+    date_of_expiry DATE,
+      FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+) ENGINE=InnoDB;
+
+
+CREATE TABLE HR_EMPLOYEE_PRIOR_EXPERIENCE (
+    experience_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    post_held VARCHAR(100),
+    department_function VARCHAR(100),
+    company_name_size VARCHAR(255),
+    city VARCHAR(100),
+    tenure_years_months DECIMAL(5,2),
+      FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+) ENGINE=InnoDB;
+
+
+CREATE TABLE HR_EMPLOYEE_SKILLS (
+    skill_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    skill_area VARCHAR(100),
+    skills_acquired TEXT,
+    certification_grade VARCHAR(100),
+    project_summary TEXT,
+    FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+) ENGINE=InnoDB;
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_FAMILY_DETAILS (
+    family_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    fathers_full_name VARCHAR(100),
+    fathers_dob DATE,
+    fathers_occupation VARCHAR(100),
+    mothers_full_name VARCHAR(100),
+    mothers_dob DATE,
+    mothers_occupation VARCHAR(100),
+    spouse_full_name VARCHAR(100),
+    spouse_dob DATE,
+    spouse_occupation VARCHAR(100),
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+) ENGINE=InnoDB;
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_INSURANCE_DETAILS (
+    insurance_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    self_name VARCHAR(100),
+    self_dob DATE,
+    self_age INT,
+    self_gender ENUM('M', 'F'),
+    marital_status ENUM('SINGLE', 'MARRIED'),
+      FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+) ENGINE=InnoDB;
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_CHILDREN_DETAILS (
+    child_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    child_number INT,
+    child_name VARCHAR(100),
+    child_dob DATE,
+    child_age INT,
+    child_gender ENUM('M', 'F'),
+      FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+) ENGINE=InnoDB;
+
+
+CREATE TABLE HR_EMPLOYEE_BANK_ACCOUNT_DETAILS (
+    bank_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    account_holder_name VARCHAR(100) NOT NULL,
+    registered_mobile_number CHAR(15) NOT NULL,
+    account_number VARCHAR(50) UNIQUE NOT NULL,
+    ifsc_code VARCHAR(20) NOT NULL,
+    bank_name VARCHAR(100) NOT NULL,
+    branch_name VARCHAR(100),
+    account_type ENUM('SAVINGS', 'CURRENT', 'SALARY', 'NRI') NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+) ENGINE=InnoDB;
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_REFERENCES (
+    reference_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    reference_name VARCHAR(255),
+    reference_mobile_number CHAR(15),
+    area VARCHAR(255),
+    organization VARCHAR(255),
+    relationship_with_reference VARCHAR(255),
+      FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+)ENGINE=InnoDB;
+
+
+CREATE TABLE HR_EMPLOYEE_DOCUMENT_CHECKLIST (
+    checklist_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT,
+    passport_size_photo_url VARCHAR(255), 
+    resume_url VARCHAR(255),
+    signed_offer_letter_url VARCHAR(255),
+    cheque_for_trainee_url VARCHAR(255),
+    medical_certificate_for_trainee_url VARCHAR(255),
+    pan_card_url VARCHAR(255),
+    aadhaar_card_url VARCHAR(255),
+    passport_url VARCHAR(255),
+    tenth_marks_card_url VARCHAR(255),
+    twelfth_marks_card_url VARCHAR(255),
+    degree_marks_card_certificate_url VARCHAR(255),
+    master_marks_card_certificate_url VARCHAR(255),
+    current_local_address_proof_url VARCHAR(255),
+    permanent_address_proof_url VARCHAR(255),
+    experience_letter_url VARCHAR(255),
+    relieving_letter_url VARCHAR(255),
+    last_3months_payslip_url VARCHAR(255),
+    physical_verification_date TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 
+      FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id)
+)ENGINE=InnoDB;
+
+
+
+
+
+CREATE TABLE admin (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE, 
+  password VARCHAR(255) NOT NULL, 
+  passkey varchar(255) NOT NULL,  
+  isActive BOOLEAN DEFAULT TRUE,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+
+  //area VARCHAR(255),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------
+
+CREATE TABLE HR_EMPLOYEE_TASKS (
+    task_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL, 
+    assigned_by INT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    
+    priority ENUM('LOW', 'MEDIUM', 'HIGH', 'URGENT') DEFAULT 'MEDIUM',
+    
+    status ENUM('TO_DO', 'IN_PROGRESS', 'ON_HOLD', 'COMPLETED', 'BLOCKED') 
+        DEFAULT 'TO_DO',
+
+    start_date DATE,
+    due_date DATE,
+
+    attachment_url VARCHAR(255),
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id),
+    FOREIGN KEY (assigned_by) REFERENCES admin(id)
+) ENGINE=InnoDB;
+
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_TASK_COMMENTS (
+    comment_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    
+    task_id BIGINT NOT NULL,
+    
+    commented_by_employee_id BIGINT NULL,
+    commented_by_admin_id INT NULL,
+
+    comment TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (task_id) REFERENCES HR_EMPLOYEE_TASKS(task_id),
+
+    FOREIGN KEY (commented_by_employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id),
+    FOREIGN KEY (commented_by_admin_id) REFERENCES admin(id)
+) ENGINE=InnoDB;
+
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_TASK_HISTORY (
+    history_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    
+    task_id BIGINT NOT NULL,
+
+    old_status ENUM('TO_DO', 'IN_PROGRESS', 'ON_HOLD', 'COMPLETED', 'BLOCKED'),
+    new_status ENUM('TO_DO', 'IN_PROGRESS', 'ON_HOLD', 'COMPLETED', 'BLOCKED'),
+
+    changed_by_employee_id BIGINT NULL,
+    changed_by_admin_id INT NULL,
+
+    change_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (task_id) REFERENCES HR_EMPLOYEE_TASKS(task_id),
+
+    FOREIGN KEY (changed_by_employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id),
+    FOREIGN KEY (changed_by_admin_id) REFERENCES admin(id)
+) ENGINE=InnoDB;
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_LEAVE_TYPES (
+    leave_type_id INT AUTO_INCREMENT PRIMARY KEY,
+    leave_type_name VARCHAR(100) NOT NULL UNIQUE,
+    description VARCHAR(255)
+) ENGINE=InnoDB;
+
+INSERT INTO HR_EMPLOYEE_LEAVE_TYPES (leave_type_name, description) VALUES
+('CASUAL_LEAVE', 'Casual or personal leave'),
+('SICK_LEAVE', 'Medical leave'),
+('EARNED_LEAVE', 'Paid annual leave'),
+('MATERNITY_LEAVE', 'Applicable for female employees'),
+('PATERNITY_LEAVE', 'Applicable for male employees'),
+('UNPAID_LEAVE', 'Leave without pay');
+
+
+
+
+CREATE TABLE HR_EMPLOYEE_LEAVE_REQUESTS (
+    leave_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employee_id BIGINT NOT NULL,
+    leave_type_id INT NOT NULL,
+
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    total_days DECIMAL(5,2) NOT NULL,
+
+    reason TEXT,
+    attachment_url VARCHAR(255),
+
+    status ENUM('PENDING', 'APPROVED', 'REJECTED', 'CANCELLED') DEFAULT 'PENDING',
+
+    approved_by INT,
+    approved_at TIMESTAMP NULL,
+
+    leave_approval_status TEXT, 
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (employee_id) REFERENCES HR_EMPLOYEE_MASTER(employee_id),
+    FOREIGN KEY (leave_type_id) REFERENCES HR_EMPLOYEE_LEAVE_TYPES(leave_type_id),
+    FOREIGN KEY (approved_by) REFERENCES admin(id)
+) ENGINE=InnoDB;
+
+
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE HR_EMPLOYEE_MASTER
+ADD COLUMN password VARCHAR(255) NOT NULL AFTER alternative_email,
+ADD COLUMN masterpasskey VARCHAR(255) NOT NULL AFTER password;
+
+
+ALTER TABLE admin 
+CHANGE `key` passkey VARCHAR(255) NOT NULL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

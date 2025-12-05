@@ -1,0 +1,4128 @@
+{
+	"info": {
+		"_postman_id": "ecf53ff5-e16b-4cf0-b806-3d8d7767ab4e",
+		"name": "CRM Cyber Instant",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44804924",
+		"_collection_link": "https://yashrajthakur.postman.co/workspace/Yashraj-Thakur's-Workspace~18b86605-a63f-40c5-84a8-8b57ba37d32a/collection/44804924-ecf53ff5-e16b-4cf0-b806-3d8d7767ab4e?action=share&source=collection_link&creator=44804924"
+	},
+	"item": [
+		{
+			"name": "Admin Authentications",
+			"item": [
+				{
+					"name": "Add Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"temporaryPassword123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"68b53de1b15c8fc17680d281\",\n  \"name\": \"Updated Admin Name\",\n  \"email\": \"updated@example.com\",\n  \"password\": \"newPassword123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Admins",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/getAll",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"getAll"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Admin By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/getById/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"getById",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Admin",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200 && pm.response.json().token) {",
+									"    pm.globals.set('authToken', pm.response.json().token);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Request OTP",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    console.log('OTP sent successfully');",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@example.com\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/request-otp",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"request-otp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify OTP",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.globals.set('verifiedOTP', pm.request.body.raw.otp);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@example.com\",\n  \"otp\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/verify-otp",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"verify-otp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@example.com\",\n  \"otp\": \"123456\",\n  \"newPassword\": \"newSecurePassword123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/admin/change-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"admin",
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Office Location Management",
+			"item": [
+				{
+					"name": "Add Office Location",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Cyner Instant Pvt Ltd\",\n    \"city\": \"Indore\",\n    \"state\": \"MP\",\n    \"country\": \"India\",\n    \"full_address\": \"Apollo Tower, 434, Mahatma Gandhi Rd, opposite 56 Dukan, New Palasia, Indore\",\n    \"pincode\": \"452001\",\n    \"latitude\": 19.1136,\n    \"longitude\": 72.8697\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/office-location/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"office-location",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Office Location",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 1,\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\",\n    \"country\": \"India\",\n    \"full_address\": \"456 Tech Tower, Bandra Kurla Complex, Mumbai\",\n    \"pincode\": \"400051\",\n    \"latitude\": 19.0596,\n    \"longitude\": 72.8656\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/office-location/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"office-location",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Office Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/office-locations",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"office-locations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Office Location By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/office-location/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"office-location",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Office Location",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/office-location/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"office-location",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Department Management",
+			"item": [
+				{
+					"name": "Add Department",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Information Technology\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/department/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"department",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Department",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 1,\n    \"name\": \"Information Technology & Innovation\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/department/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"department",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Departments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/departments",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"departments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Department By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/department/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"department",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Department",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/department/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"department",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Designation Management",
+			"item": [
+				{
+					"name": "Add Designation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Senior Software Engineer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/designation/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"designation",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Designation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 1,\n    \"name\": \"Lead Software Engineer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/designation/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"designation",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Designations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/designations",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"designations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Designation By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/designation/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"designation",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Designation",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/designation/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"designation",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Roles",
+			"item": [
+				{
+					"name": "Add Employee Role",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role_name\": \"Software Engineer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/role/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"role",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Employee Role",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role_id\": 1,\n    \"role_name\": \"Senior Software Engineer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/role/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"role",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Employee Roles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/roles/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"roles",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Employee Role By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/role/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"role",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Employee Role",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/role/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"role",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Master",
+			"item": [
+				{
+					"name": "Add Employee",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee\": {\n        \"employee_mobile_number\": \"9876543210\",\n        \"alternate_mobile_number\": \"9876543211\",\n        \"first_name\": \"Rajesh\",\n        \"middle_name\": \"Kumar\",\n        \"last_name\": \"Sharma\",\n        \"gender\": \"M\",\n        \"birth_place\": \"Delhi\",\n        \"date_of_birth\": \"1985-03-15\",\n        \"age\": 39,\n        \"blood_group\": \"B+\",\n        \"marital_status\": \"MARRIED\",\n        \"spouse_name\": \"Priya Sharma\",\n        \"aadhaar_number\": \"123456789013\",\n        \"pan_number\": \"ABCDE1235G\",\n        \"personal_email\": \"rajesh.sharma@gmail.com\",\n        \"alternative_email\": \"rajesh.alt@gmail.com\",\n        \"password\": \"Welcome@123\",\n        \"nationality\": \"Indian\",\n        \"religion\": \"Hindu\",\n        \"hobbies\": \"Cricket, Reading\",\n        \"university_name\": \"Delhi University\",\n        \"current_full_address\": \"789 Green Park, New Delhi\",\n        \"current_city\": \"New Delhi\",\n        \"current_district\": \"South Delhi\",\n        \"current_state\": \"Delhi\",\n        \"current_country\": \"India\",\n        \"current_pin_code\": \"110016\",\n        \"permanent_full_address\": \"456 Model Town, Delhi\",\n        \"permanent_city\": \"Delhi\",\n        \"permanent_district\": \"North Delhi\",\n        \"permanent_state\": \"Delhi\",\n        \"permanent_country\": \"India\",\n        \"permanent_pin_code\": \"110009\",\n        \"emergency_contact_name1\": \"Priya Sharma\",\n        \"emergency_contact_relationship1\": \"Wife\",\n        \"emergency_contact_number1\": \"9876543212\",\n        \"emergency_contact_name2\": \"Suresh Sharma\",\n        \"emergency_contact_relationship2\": \"Father\",\n        \"emergency_contact_number2\": \"9876543213\"\n    },\n    \"employment\": {\n        \"date_of_joining\": \"2024-01-15\",\n        \"department_id\": 1,\n        \"designation_id\": 1,\n        \"reporting_location\": 1,\n        \"role_id\": 1,\n        \"employment_type\": \"FULL_TIME\",\n        \"work_location_type\": \"ONSITE\",\n        \"probation_period_days\": 90,\n        \"probation_start_date\": \"2024-01-15\",\n        \"probation_end_date\": \"2024-04-15\",\n        \"official_email\": \"rajesh.sharma@company.com\",\n        \"previous_experience\": 5.5,\n        \"overall_experience\": 5.5\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"add"
+							]
+						},
+						"description": "Creates a new employee with authentication credentials. Password will be hashed and a welcome email with temporary password will be sent to personal_email. Employee will be created with is_active=false by default."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Employee",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee\": {\n        \"employee_id\": 1,\n        \"employee_mobile_number\": \"9876543210\",\n        \"first_name\": \"Rajesh Updated\",\n        \"middle_name\": \"Kumar\",\n        \"last_name\": \"Sharma\",\n        \"gender\": \"M\",\n        \"birth_place\": \"Delhi\",\n        \"date_of_birth\": \"1985-03-15\",\n        \"age\": 39,\n        \"blood_group\": \"B+\",\n        \"marital_status\": \"MARRIED\",\n        \"spouse_name\": \"Priya Sharma\",\n        \"aadhaar_number\": \"123456789013\",\n        \"pan_number\": \"ABCDE1235G\",\n        \"personal_email\": \"rajesh.sharma@gmail.com\",\n        \"password\": \"NewPassword@123\",\n        \"nationality\": \"Indian\",\n        \"religion\": \"Hindu\",\n        \"hobbies\": \"Cricket, Reading, Traveling\",\n        \"university_name\": \"Delhi University\",\n        \"current_full_address\": \"789 Green Park, New Delhi\",\n        \"current_city\": \"New Delhi\",\n        \"current_district\": \"South Delhi\",\n        \"current_state\": \"Delhi\",\n        \"current_country\": \"India\",\n        \"current_pin_code\": \"110016\",\n        \"permanent_full_address\": \"456 Model Town, Delhi\",\n        \"permanent_city\": \"Delhi\",\n        \"permanent_district\": \"North Delhi\",\n        \"permanent_state\": \"Delhi\",\n        \"permanent_country\": \"India\",\n        \"permanent_pin_code\": \"110009\",\n        \"emergency_contact_name1\": \"Priya Sharma\",\n        \"emergency_contact_relationship1\": \"Wife\",\n        \"emergency_contact_number1\": \"9876543212\"\n    },\n    \"employment\": {\n        \"department_id\": 1,\n        \"designation_id\": 2,\n        \"role_id\": 2,\n        \"employment_type\": \"FULL_TIME\",\n        \"work_location_type\": \"HYBRID\",\n        \"probation_confirmation_status\": \"Confirmed\",\n        \"is_confirmed_employee\": true\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"update"
+							]
+						},
+						"description": "Updates employee details. If password is provided, it will be hashed before saving. Note: password field is optional in update."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Employees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employees",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employees"
+							]
+						},
+						"description": "Retrieves all employees with employment details. Sensitive data (password, passkey) is excluded from response."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Employee By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"1"
+							]
+						},
+						"description": "Retrieves a single employee by employee_id. Sensitive data (password, passkey) is excluded from response."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Employee By Code",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/code/EMP0001",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"code",
+								"EMP0001"
+							]
+						},
+						"description": "Retrieves an employee by their unique employee_code. Sensitive data (password, passkey) is excluded from response."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Employee By Mobile Number",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/mobile/9876543210",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"mobile",
+								"9876543210"
+							]
+						},
+						"description": "Retrieves an employee by their mobile number. Sensitive data (password, passkey) is excluded from response."
+					},
+					"response": []
+				},
+				{
+					"name": "Activate Employee",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/activate/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"activate",
+								"1"
+							]
+						},
+						"description": "Activates an employee by setting is_active=true and updating status from 'On_Progress' to 'Active'. Does not affect probation-related fields."
+					},
+					"response": []
+				},
+				{
+					"name": "Deactivate Employee",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/deactivate/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"deactivate",
+								"1"
+							]
+						},
+						"description": "Deactivates an employee by setting is_active=false. Deactivated employees cannot login."
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Probation",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/confirm-probation/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"confirm-probation",
+								"1"
+							]
+						},
+						"description": "Confirms employee probation by setting is_probation=false, is_confirmed_employee=true, confirmation_date=current_date, and probation_confirmation_status='Confirmed'. Does not affect is_active status."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Employee",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"delete",
+								"1"
+							]
+						},
+						"description": "Permanently deletes an employee and all related records (employment details, status history, documents, etc.). This action cannot be undone."
+					},
+					"response": []
+				},
+				{
+					"name": "Employee Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"personal_email\": \"rajesh.sharma@gmail.com\",\n    \"password\": \"Welcome@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"login"
+							]
+						},
+						"description": "Authenticates an employee using their personal_email and password. Returns employee data (excluding password and passkey) if credentials are valid and employee is active. Returns 401 if credentials are invalid, 403 if employee is not active."
+					},
+					"response": []
+				},
+				{
+					"name": "Request Password Reset OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"personal_email\": \"rajesh.sharma@gmail.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/request-otp",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"request-otp"
+							]
+						},
+						"description": "Sends a 6-digit OTP to the employee's personal email for password reset. OTP is valid for 5 minutes. Returns 401 if email is not registered."
+					},
+					"response": []
+				},
+				{
+					"name": "Verify OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"personal_email\": \"rajesh.sharma@gmail.com\",\n    \"otp\": 123456\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/verify-otp",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"verify-otp"
+							]
+						},
+						"description": "Verifies the OTP sent to employee's email. Must be called before changing password. Returns 400 if OTP is invalid, expired, or not found."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"personal_email\": \"rajesh.sharma@gmail.com\",\n    \"newPassword\": \"NewSecure@456\",\n    \"otp\": 123456\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/change-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"change-password"
+							]
+						},
+						"description": "Changes employee password after OTP verification. Requires valid OTP from request-otp endpoint. New password must be at least 6 characters. Password is hashed with bcrypt before saving. OTP is cleared after successful password change."
+					},
+					"response": []
+				}
+			],
+			"description": "Complete Employee Master API collection with CRUD operations and authentication (login, password reset with OTP). All authentication endpoints use personal_email for identification. Passwords are hashed with bcrypt. Sensitive data (password, passkey) is excluded from all GET responses."
+		},
+		{
+			"name": "Employee Status History",
+			"item": [
+				{
+					"name": "Add Status History",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employment_detail_id\": 1,\n    \"status\": \"Active\",\n    \"change_date\": \"2024-01-15\",\n    \"reason\": \"Probation completed successfully\",\n    \"updated_by\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/status-history/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"status-history",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Status History",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 1,\n    \"employment_detail_id\": 1,\n    \"status\": \"On_Notice\",\n    \"change_date\": \"2024-02-15\",\n    \"reason\": \"Employee submitted resignation\",\n    \"updated_by\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/status-history/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"status-history",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Status History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/status-history/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"status-history",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Status History By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/status-history/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"status-history",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Status History By Employment ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/status-history/employment/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"status-history",
+								"employment",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Status History",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/status-history/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"status-history",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Passport Details",
+			"item": [
+				{
+					"name": "Add Passport Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"passport_number\": \"Z1234567\",\n    \"place_of_issue\": \"New Delhi\",\n    \"date_of_issue\": \"2020-06-15\",\n    \"date_of_expiry\": \"2030-06-15\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/passport-details/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"passport-details",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Passport Details",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"passport_id\": 1,\n    \"employee_id\": 1,\n    \"passport_number\": \"Z1234567\",\n    \"place_of_issue\": \"Mumbai\",\n    \"date_of_issue\": \"2020-06-15\",\n    \"date_of_expiry\": \"2030-06-15\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/passport-details/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"passport-details",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Passport Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/passport-details/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"passport-details",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Passport Details By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/passport-details/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"passport-details",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Passport Details By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/passport-details/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"passport-details",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Passport Details",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/passport-details/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"passport-details",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Prior Experience",
+			"item": [
+				{
+					"name": "Add Prior Experience",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"post_held\": \"Software Engineer\",\n    \"department_function\": \"Development\",\n    \"company_name_size\": \"TechCorp India - Medium\",\n    \"city\": \"Bangalore\",\n    \"tenure_years_months\": 3.5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/prior-experience/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"prior-experience",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Prior Experience",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"experience_id\": 1,\n    \"employee_id\": 1,\n    \"post_held\": \"Senior Software Engineer\",\n    \"department_function\": \"Product Development\",\n    \"company_name_size\": \"TechCorp India - Medium\",\n    \"city\": \"Bangalore\",\n    \"tenure_years_months\": 4.0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/prior-experience/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"prior-experience",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Prior Experience",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/prior-experience/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"prior-experience",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prior Experience By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/prior-experience/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"prior-experience",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prior Experience By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/prior-experience/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"prior-experience",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Prior Experience",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/prior-experience/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"prior-experience",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Family Details",
+			"item": [
+				{
+					"name": "Add Family Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"fathers_full_name\": \"Suresh Kumar Sharma\",\n    \"fathers_dob\": \"1960-08-20\",\n    \"fathers_occupation\": \"Retired Government Officer\",\n    \"mothers_full_name\": \"Sunita Sharma\",\n    \"mothers_dob\": \"1965-12-10\",\n    \"mothers_occupation\": \"Homemaker\",\n    \"spouse_full_name\": \"Priya Sharma\",\n    \"spouse_dob\": \"1988-05-25\",\n    \"spouse_occupation\": \"Teacher\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/family-details/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"family-details",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Family Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"family_id\": 1,\n    \"employee_id\": 1,\n    \"fathers_full_name\": \"Suresh Kumar Sharma\",\n    \"fathers_dob\": \"1960-08-20\",\n    \"fathers_occupation\": \"Retired Government Officer\",\n    \"mothers_full_name\": \"Sunita Devi Sharma\",\n    \"mothers_dob\": \"1965-12-10\",\n    \"mothers_occupation\": \"Homemaker\",\n    \"spouse_full_name\": \"Priya Sharma\",\n    \"spouse_dob\": \"1988-05-25\",\n    \"spouse_occupation\": \"Senior Teacher\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/family-details/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"family-details",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Family Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/family-details/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"family-details",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Family Details By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/family-details/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"family-details",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Family Details By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/family-details/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"family-details",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Family Details",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/family-details/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"family-details",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Insurance Details",
+			"item": [
+				{
+					"name": "Add Insurance Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"self_name\": \"Rajesh Kumar Sharma\",\n    \"self_dob\": \"1985-03-15\",\n    \"self_age\": 39,\n    \"self_gender\": \"M\",\n    \"marital_status\": \"MARRIED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/insurance-details/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"insurance-details",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Insurance Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"insurance_id\": 1,\n    \"employee_id\": 1,\n    \"self_name\": \"Rajesh Kumar Sharma\",\n    \"self_dob\": \"1985-03-15\",\n    \"self_age\": 40,\n    \"self_gender\": \"M\",\n    \"marital_status\": \"MARRIED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/insurance-details/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"insurance-details",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Insurance Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/insurance-details/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"insurance-details",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Insurance Details By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/insurance-details/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"insurance-details",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Insurance Details By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/insurance-details/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"insurance-details",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Insurance Details",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/insurance-details/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"insurance-details",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Skills",
+			"item": [
+				{
+					"name": "Add Employee Skills",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"skill_area\": \"Full Stack Development\",\n    \"skills_acquired\": \"React, Node.js, MongoDB, Express.js\",\n    \"certification_grade\": \"Expert\",\n    \"project_summary\": \"Led development of multiple enterprise applications\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/skills/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"skills",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Employee Skills",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"skill_id\": 1,\n    \"employee_id\": 1,\n    \"skill_area\": \"Full Stack Development & DevOps\",\n    \"skills_acquired\": \"React, Node.js, MongoDB, Express.js, Docker, Kubernetes\",\n    \"certification_grade\": \"Expert\",\n    \"project_summary\": \"Led development and deployment of multiple enterprise applications\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/skills/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"skills",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Employee Skills",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/skills/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"skills",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Employee Skills By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/skills/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"skills",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Employee Skills By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/skills/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"skills",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Employee Skills",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/skills/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"skills",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Children Details",
+			"item": [
+				{
+					"name": "Add Children Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"child_number\": 1,\n    \"child_name\": \"Arjun Sharma\",\n    \"child_dob\": \"2010-09-15\",\n    \"child_age\": 14,\n    \"child_gender\": \"M\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/children-details/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"children-details",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Children Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"child_id\": 1,\n    \"employee_id\": 1,\n    \"child_number\": 1,\n    \"child_name\": \"Arjun Kumar Sharma\",\n    \"child_dob\": \"2010-09-15\",\n    \"child_age\": 14,\n    \"child_gender\": \"M\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/children-details/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"children-details",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Children Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/children-details/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"children-details",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Children Details By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/children-details/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"children-details",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Children Details By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/children-details/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"children-details",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Children Details",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/children-details/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"children-details",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Bank Account Details",
+			"item": [
+				{
+					"name": "Add Bank Account Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"account_holder_name\": \"Rajesh Kumar Sharma\",\n    \"registered_mobile_number\": \"9876543210\",\n    \"account_number\": \"9876543210123456\",\n    \"ifsc_code\": \"SBIN0001234\",\n    \"bank_name\": \"State Bank of India\",\n    \"branch_name\": \"Connaught Place Branch\",\n    \"account_type\": \"SALARY\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/bank-account-details/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"bank-account-details",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Bank Account Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"bank_id\": 1,\n    \"employee_id\": 1,\n    \"account_holder_name\": \"Rajesh Kumar Sharma\",\n    \"registered_mobile_number\": \"9876543210\",\n    \"account_number\": \"9876543210123456\",\n    \"ifsc_code\": \"SBIN0001234\",\n    \"bank_name\": \"State Bank of India\",\n    \"branch_name\": \"Karol Bagh Branch\",\n    \"account_type\": \"SALARY\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/bank-account-details/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"bank-account-details",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Bank Account Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/bank-account-details/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"bank-account-details",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bank Account Details By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/bank-account-details/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"bank-account-details",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bank Account Details By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/bank-account-details/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"bank-account-details",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Bank Account Details",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/bank-account-details/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"bank-account-details",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee References",
+			"item": [
+				{
+					"name": "Add Reference",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"reference_name\": \"Amit Kumar\",\n    \"reference_mobile_number\": \"9876543214\",\n    \"area\": \"Software Development\",\n    \"organization\": \"TechCorp India Pvt Ltd\",\n    \"relationship_with_reference\": \"Former Team Lead\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/references/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"references",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Reference",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"reference_id\": 1,\n    \"employee_id\": 1,\n    \"reference_name\": \"Amit Kumar Singh\",\n    \"reference_mobile_number\": \"9876543214\",\n    \"area\": \"Software Development & Architecture\",\n    \"organization\": \"TechCorp India Pvt Ltd\",\n    \"relationship_with_reference\": \"Former Senior Team Lead\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/references/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"references",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All References",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/references/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"references",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reference By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/references/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"references",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get References By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/references/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"references",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Reference",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/references/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"references",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Document Checklist",
+			"item": [
+				{
+					"name": "Add Document Checklist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "employee_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "passport_size_photo",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "resume",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "signed_offer_letter",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "cheque_for_trainee",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "medical_certificate_for_trainee",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "pan_card",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "aadhaar_card",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "passport",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "tenth_marks_card",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "twelfth_marks_card",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "degree_marks_card_certificate",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "master_marks_card_certificate",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "current_local_address_proof",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "permanent_address_proof",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "experience_letter",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "relieving_letter",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "last_3months_payslip",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/document-checklist/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"document-checklist",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Document Checklist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "checklist_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "employee_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "passport_size_photo",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "resume",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "signed_offer_letter",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "cheque_for_trainee",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "medical_certificate_for_trainee",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "pan_card",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "aadhaar_card",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "passport",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "tenth_marks_card",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "twelfth_marks_card",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "degree_marks_card_certificate",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "master_marks_card_certificate",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "current_local_address_proof",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "permanent_address_proof",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "experience_letter",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "relieving_letter",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "last_3months_payslip",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "physical_verification_date",
+									"value": "2024-01-20",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/document-checklist/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"document-checklist",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Document Checklists",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/document-checklist/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"document-checklist",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Document Checklist By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/document-checklist/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"document-checklist",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Document Checklist By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/document-checklist/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"document-checklist",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Document Checklist",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/document-checklist/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"document-checklist",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Management",
+			"item": [
+				{
+					"name": "Get Provisional Employees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/provisional/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"provisional",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Permanent Employees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/permanent/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"permanent",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Employee",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"confirmation_date\": \"2025-05-01\",\n    \"notes\": \"Employee has successfully completed probation period. Performance is satisfactory and meets all requirements for permanent employment.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/confirm/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"confirm",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Extend Probation Period",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"new_probation_end_date\": \"2025-07-01\",\n    \"extended_days\": 60,\n    \"reason\": \"Employee needs additional training and development in specific technical skills before confirmation\",\n    \"notes\": \"Employee has shown good progress but requires more time to meet all performance benchmarks. Extension granted to provide additional support and training.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/extend-probation/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"extend-probation",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reject Employee",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"reason\": \"Employee did not meet performance standards during probation period\",\n    \"termination_date\": \"2025-04-15\",\n    \"notes\": \"Despite coaching and support, employee was unable to meet required performance benchmarks. Decision made after consultation with manager and HR.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/reject/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"reject",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Employee Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/statistics/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"statistics",
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Statutory Details",
+			"item": [
+				{
+					"name": "Update Statutory Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"statutory_id\": 1,\n    \"employee_id\": 1,\n    \"pf_number\": \"MH/12345/67890\",\n    \"pf_uan_number\": \"123456789012\",\n    \"esi_number\": \"1234567890\",\n    \"gratuity_number\": \"GR123456\",\n    \"professional_tax_number\": \"PT123456\",\n    \"pan_number\": \"ABCDE1234F\",\n    \"aadhaar_number\": \"123456789012\",\n    \"pf_enrollment_date\": \"2024-01-15\",\n    \"esi_enrollment_date\": \"2024-01-15\",\n    \"nominee_name\": \"Jane Smith Doe\",\n    \"nominee_relationship\": \"Spouse\",\n    \"nominee_contact\": \"9876543210\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/statutory-details/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"statutory-details",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Statutory Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/statutory-details/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"statutory-details",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Statutory Details By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/statutory-details/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"statutory-details",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Statutory Details By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/statutory-details/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"statutory-details",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Statutory Details",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/statutory-details/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"statutory-details",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee Tasks",
+			"item": [
+				{
+					"name": "Admin - Create Task",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "employee_id",
+									"value": "1",
+									"type": "text",
+									"description": "Employee ID to assign task"
+								},
+								{
+									"key": "assigned_by",
+									"value": "1",
+									"type": "text",
+									"description": "Admin ID who is assigning"
+								},
+								{
+									"key": "title",
+									"value": "Complete Q4 Sales Report",
+									"type": "text",
+									"description": "Task title (required)"
+								},
+								{
+									"key": "description",
+									"value": "Prepare comprehensive sales report for Q4 including all regional data and analysis",
+									"type": "text",
+									"description": "Detailed task description"
+								},
+								{
+									"key": "priority",
+									"value": "HIGH",
+									"type": "text",
+									"description": "LOW | MEDIUM | HIGH | URGENT"
+								},
+								{
+									"key": "status",
+									"value": "TO_DO",
+									"type": "text",
+									"description": "TO_DO | IN_PROGRESS | ON_HOLD | COMPLETED | BLOCKED"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-01-15",
+									"type": "text",
+									"description": "Task start date (YYYY-MM-DD)"
+								},
+								{
+									"key": "due_date",
+									"value": "2024-01-30",
+									"type": "text",
+									"description": "Task deadline (YYYY-MM-DD)"
+								},
+								{
+									"key": "attachment",
+									"type": "file",
+									"src": [],
+									"description": "Optional task attachment (PDF, JPG, PNG, JPEG - Max 5MB)"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin - Update Task (All Fields)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "task_id",
+									"value": "1",
+									"type": "text",
+									"description": "Task ID to update (required)"
+								},
+								{
+									"key": "title",
+									"value": "Updated Task Title",
+									"type": "text",
+									"description": "New task title"
+								},
+								{
+									"key": "description",
+									"value": "Updated task description",
+									"type": "text",
+									"description": "Updated description"
+								},
+								{
+									"key": "priority",
+									"value": "URGENT",
+									"type": "text",
+									"description": "LOW | MEDIUM | HIGH | URGENT"
+								},
+								{
+									"key": "status",
+									"value": "IN_PROGRESS",
+									"type": "text",
+									"description": "TO_DO | IN_PROGRESS | ON_HOLD | COMPLETED | BLOCKED"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-01-16",
+									"type": "text",
+									"description": "Updated start date"
+								},
+								{
+									"key": "due_date",
+									"value": "2024-02-05",
+									"type": "text",
+									"description": "Updated deadline"
+								},
+								{
+									"key": "changed_by_admin_id",
+									"value": "1",
+									"type": "text",
+									"description": "Admin ID making the change (required)"
+								},
+								{
+									"key": "attachment",
+									"type": "file",
+									"src": [],
+									"description": "New attachment (replaces old one)"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee - Update Task Status Only",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"task_id\": 1,\n    \"status\": \"IN_PROGRESS\",\n    \"changed_by_employee_id\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/update-status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"update-status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Task By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Tasks By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Task History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/history/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"history",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin - Delete Task",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Task Comments",
+			"item": [
+				{
+					"name": "Add Comment (Employee)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"task_id\": 1,\n    \"comment\": \"Sir, can you please explain this task again? I am not getting the requirements clearly.\",\n    \"commented_by_employee_id\": 1,\n    \"commented_by_admin_id\": null\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/comment/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"comment",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Comment (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"task_id\": 1,\n    \"comment\": \"Sure, let me clarify the deliverables. You need to include all regional sales data with comparative analysis.\",\n    \"commented_by_employee_id\": null,\n    \"commented_by_admin_id\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/comment/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"comment",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Comments By Task ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/comment/task/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"comment",
+								"task",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Comment By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/comment/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"comment",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin - Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/task/comment/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"task",
+								"comment",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Leave Requests",
+			"item": [
+				{
+					"name": "Employee - Create Leave Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "employee_id",
+									"value": "1",
+									"type": "text",
+									"description": "Employee ID (required)"
+								},
+								{
+									"key": "leave_type_id",
+									"value": "1",
+									"type": "text",
+									"description": "Leave type ID (required)"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-02-01",
+									"type": "text",
+									"description": "Leave start date (YYYY-MM-DD) (required)"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-02-05",
+									"type": "text",
+									"description": "Leave end date (YYYY-MM-DD) (required)"
+								},
+								{
+									"key": "total_days",
+									"value": "5",
+									"type": "text",
+									"description": "Total days (can be decimal for half-days) (required)"
+								},
+								{
+									"key": "reason",
+									"value": "Family function attendance",
+									"type": "text",
+									"description": "Reason for leave"
+								},
+								{
+									"key": "attachment",
+									"type": "file",
+									"src": [],
+									"description": "Optional attachment (medical certificate, etc.)"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee - Update Leave Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "leave_id",
+									"value": "1",
+									"type": "text",
+									"description": "Leave request ID (required)"
+								},
+								{
+									"key": "leave_type_id",
+									"value": "2",
+									"type": "text",
+									"description": "Updated leave type ID"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-02-02",
+									"type": "text",
+									"description": "Updated start date"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-02-06",
+									"type": "text",
+									"description": "Updated end date"
+								},
+								{
+									"key": "total_days",
+									"value": "5",
+									"type": "text",
+									"description": "Updated total days"
+								},
+								{
+									"key": "reason",
+									"value": "Updated reason for leave",
+									"type": "text",
+									"description": "Updated reason"
+								},
+								{
+									"key": "attachment",
+									"type": "file",
+									"src": [],
+									"description": "New attachment (replaces old one)"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin - Approve Leave Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"leave_id\": 1,\n    \"status\": \"APPROVED\",\n    \"leave_approval_status\": \"Approved. Enjoy your leave.\",\n    \"approved_by\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/review",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"review"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin - Reject Leave Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"leave_id\": 1,\n    \"status\": \"REJECTED\",\n    \"leave_approval_status\": \"Cannot approve due to project deadline. Please reschedule.\",\n    \"approved_by\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/review",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"review"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Employee - Cancel Leave Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"leave_id\": 1,\n    \"employee_id\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/cancel",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"cancel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Leave Requests",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Leave Request By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/by-id/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"by-id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Leave Requests By Employee ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/employee/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Leave Types",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/types",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin - Delete Leave Request",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/hrms/employee/leave/delete/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"hrms",
+								"employee",
+								"leave",
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
