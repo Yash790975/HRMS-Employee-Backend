@@ -299,6 +299,23 @@ const getLeaveRequestsByEmployeeId = async (employee_id) => {
   });
 };
 
+const createLeaveType = async (data) => {
+  // const leaveType = await EmployeeLeaveType.findOne(data.leave_type_id);
+  // if (leaveType) {
+  //   throw new CustomError('Leave type already exists.', 400);
+  // }
+  return await EmployeeLeaveType.create(data);
+}
+
+const updateLeaveType = async (data) => {
+  const leaveType = await EmployeeLeaveType.findByPk(data.leave_type_id);
+  if (!leaveType) {
+    throw new CustomError('Leave type not found. Please verify the leave type ID.', 404);
+  }
+  await leaveType.update(data);
+  return leaveType;
+}
+ 
 // Get all leave types
 const getAllLeaveTypes = async () => {
   return await EmployeeLeaveType.findAll();
@@ -313,5 +330,7 @@ module.exports = {
   getAllLeaveRequests,
   getLeaveRequestById,
   getLeaveRequestsByEmployeeId,
-  getAllLeaveTypes
+  getAllLeaveTypes,
+  createLeaveType,
+  updateLeaveType
 };

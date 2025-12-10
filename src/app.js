@@ -41,12 +41,12 @@ app.use(morgan('dev'));
 const PROJECT_ROOT = process.cwd();
 const UPLOADS_ROOT = path.join(PROJECT_ROOT, '..', 'uploads'); // uploads folder at root level
 
-// app.use('/hrms/uploads', express.static(UPLOADS_ROOT, {
-//   setHeaders: (res) => {
-//     res.setHeader("Access-Control-Allow-Origin", "*"); 
-//     res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
-//   }
-// }));
+app.use('/hrms/uploads', express.static(UPLOADS_ROOT, {
+  setHeaders: (res) => {
+    res.setHeader("Access-Control-Allow-Origin", "*"); 
+    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+  }
+}));
 
 console.log('📁 Uploads directory:', UPLOADS_ROOT);
 console.log('🌐 Images accessible at: http://localhost:3000/hrms/uploads/...');

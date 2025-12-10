@@ -8,7 +8,7 @@ const EmployeeLeaveType = sequelize.define('EmployeeLeaveType', {
     primaryKey: true
   },
   leave_type_name: {
-    type: DataTypes.STRING(100),
+    type: DataTypes.STRING(100), 
     allowNull: false,
     unique: true
   },

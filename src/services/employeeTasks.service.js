@@ -20,7 +20,8 @@ const ensureDir = (dir) => {
 
 // Handle task attachment upload
 const handleTaskAttachmentUpload = async (file, employee_id, task_title) => {
-  const uploadDir = path.join(UPLOADS_ROOT, 'employee', 'tasks');
+  // const uploadDir = path.join(UPLOADS_ROOT, 'employee', 'tasks');
+  const uploadDir = path.join(UPLOADS_ROOT, 'employee');
   console.log('Task upload directory:', uploadDir);
 
   ensureDir(uploadDir);
@@ -49,7 +50,7 @@ const handleTaskAttachmentUpload = async (file, employee_id, task_title) => {
     throw error;
   }
 
-  return `uploads/employee/tasks/${uniqueName}`;
+  return `uploads/employee/${uniqueName}`;
 };
 
 // Delete old attachment file

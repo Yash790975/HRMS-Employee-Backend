@@ -12,7 +12,7 @@ const addEmployeeSkills = async (data) => {
 
   return await EmployeeSkills.create(data);
 };
-
+ 
 // Update employee skills
 const updateEmployeeSkills = async (data) => {
   const employeeSkills = await EmployeeSkills.findByPk(data.skill_id);

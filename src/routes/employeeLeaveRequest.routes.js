@@ -74,6 +74,16 @@ router.get(
 
 // ==================== COMMON ROUTES ====================
 
+router.post(
+  '/employee/leave/type/add',
+  employeeLeaveRequestController.createLeaveType
+);
+
+router.post(
+  '/employee/leave/type/update',
+  employeeLeaveRequestController.updateLeaveType
+);
+
 // Get all leave types
 router.get(
   '/employee/leave/types',

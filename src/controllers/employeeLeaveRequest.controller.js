@@ -212,6 +212,53 @@ const getAllLeaveTypes = async (req, res, next) => {
   }
 };
 
+const createLeaveType = async (req, res, next) => {
+  try {
+    const result = await employeeLeaveRequestService.createLeaveType(req.body);
+    res.status(201).json(apiResponse({ 
+      success: true,
+      isException: false,
+      statusCode: 201,
+      result,
+      message: 'Leave type created successfully',
+    }));
+  } catch (err) {
+    const statusCode = err.statusCode || 500;
+    res.status(statusCode).json(apiResponse({
+      success: false,
+      isException: true,
+      statusCode,
+      result: null,
+      message: err.message,
+    }));
+  }
+}
+
+
+const updateLeaveType = async (req, res, next) => {
+  try {
+    const result = await employeeLeaveRequestService.updateLeaveType(req.body);
+    res.status(200).json(apiResponse({ 
+      success: true,
+      isException: false,
+      statusCode: 200,
+      result,
+      message: 'Leave type updated successfully',
+    }));
+  } catch (err) {
+    const statusCode = err.statusCode || 500;
+    res.status(statusCode).json(apiResponse({
+      success: false,
+      isException: true,
+      statusCode,
+      result: null,
+      message: err.message,
+    }));
+  }
+};
+
+
+
 module.exports = {
   createLeaveRequest,
   updateLeaveRequest,
@@ -221,5 +268,7 @@ module.exports = {
   getAllLeaveRequests,
   getLeaveRequestById,
   getLeaveRequestsByEmployeeId,
-  getAllLeaveTypes
+  getAllLeaveTypes,
+  createLeaveType,
+  updateLeaveType
 };
