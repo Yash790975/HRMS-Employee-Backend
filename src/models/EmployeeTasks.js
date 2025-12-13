@@ -65,7 +65,7 @@ const EmployeeTask = sequelize.define('EmployeeTask', {
   timestamps: false,
   tableName: 'HR_EMPLOYEE_TASKS',
   underscored: true
-});
+}); 
 
 EmployeeTask.belongsTo(EmployeeMaster, { foreignKey: 'employee_id', as: 'employee' });
 EmployeeTask.belongsTo(Admin, { foreignKey: 'assigned_by', as: 'assigner' });

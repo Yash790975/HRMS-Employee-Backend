@@ -20,7 +20,8 @@ const ensureDir = (dir) => {
 
 // Handle leave attachment upload
 const handleLeaveAttachmentUpload = async (file, employee_id, leave_type) => {
-  const uploadDir = path.join(UPLOADS_ROOT, 'employee', 'leaves');
+  // const uploadDir = path.join(UPLOADS_ROOT, 'employee', 'leaves');
+  const uploadDir = path.join(UPLOADS_ROOT, 'employee');
   console.log('Leave upload directory:', uploadDir);
 
   ensureDir(uploadDir);
@@ -49,7 +50,7 @@ const handleLeaveAttachmentUpload = async (file, employee_id, leave_type) => {
     throw error;
   }
 
-  return `uploads/employee/leaves/${uniqueName}`;
+  return `uploads/employee/${uniqueName}`;
 };
 
 // Delete old attachment file

@@ -41,10 +41,7 @@ const employeeOtpStore = {};
     return `${prefix}${paddedId}`;
   };
 
-  /**
- * UPDATED addEmployee function with password hashing and email notification
- * REPLACE the existing addEmployee function with this one
- */
+  
   const addEmployee = async (employeeData, employmentData) => {
     const transaction = await EmployeeMaster.sequelize.transaction();
 
@@ -163,7 +160,7 @@ const employeeOtpStore = {};
       // // Hash password using bcrypt
       // employeeData.password = await hashPassword(employeeData.password);
       const employeeKey = generateAdminKey();
-      employeeData.masterpasskey = employeeKey;
+      employeeData.masterpasskey = employeeKey; 
 
       // Generate a temporary password for later use (when activated)
       const tempPassword = generateRandomPassword();
@@ -227,12 +224,6 @@ const employeeOtpStore = {};
   };
 
 
-  /**
-   * Update existing employee (transactional)
-   * - Validates uniqueness on fields if changed
-   * - Updates EmployeeMaster and optionally EmployeeEmploymentDetails
-   * - Updates employee_code if role changed
-   */
   const updateEmployee = async (employeeData, employmentData) => {
     const transaction = await EmployeeMaster.sequelize.transaction();
 
@@ -349,11 +340,6 @@ const employeeOtpStore = {};
 
 
 
-  /**
- * Delete employee with CASCADE deletion of all related records
- * Deletes records from all child tables before deleting the main employee
- * ✅ FIXED: Now properly deletes document files from disk
- */
 const deleteEmployee = async (employee_id) => {
   const transaction = await EmployeeMaster.sequelize.transaction();
 
@@ -394,14 +380,11 @@ const deleteEmployee = async (employee_id) => {
     // DELETE ALL CHILD TABLE RECORDS
     // ========================================
 
-    // 1. ✅ FIXED: Delete Document Checklist AND FILES 
+    // 1. ✅ Delete Document Checklist AND FILES 
     try {
       console.log('\n📎 Deleting document checklist and files...');
         
-      // Import the service that handles file deletion
       const { deleteDocumentChecklistByEmployeeId } = require('./employeeDocumentChecklist.service');
-      
-      // This will delete both DB records AND physical files
       const result = await deleteDocumentChecklistByEmployeeId(employee_id);
       
       if (result.deleted) {
@@ -504,10 +487,83 @@ const deleteEmployee = async (employee_id) => {
         where: { employee_id },
         transaction
       });
-      console.log('✅ Deleted references');
+      console.log('✅ Deleted references'); 
     } catch (err) {
-      console.log('ℹ️ No references found');
+      console.log('ℹ️ No references found'); 
     }
+ 
+    // 10. ✅ FIXED: Delete Employee Tasks and Task History in correct order
+try {
+  const EmployeeTasks = require('../models/EmployeeTasks');
+  const EmployeeTaskHistory = require('../models/EmployeeTaskHistory');
+  
+  // STEP 1: Find all tasks for this employee
+  const employeeTasks = await EmployeeTasks.findAll({
+    where: { employee_id },
+    attributes: ['task_id'],
+    transaction
+  });
+  
+  if (employeeTasks.length > 0) {
+    const taskIds = employeeTasks.map(task => task.task_id);
+    
+    // STEP 2: Delete task history FIRST (child records)
+    const deletedHistoryCount = await EmployeeTaskHistory.destroy({
+      where: { task_id: taskIds },
+      transaction
+    });
+    
+    if (deletedHistoryCount > 0) {
+      console.log(`✅ Deleted ${deletedHistoryCount} employee task history record(s)`);
+    }
+    
+    // STEP 3: Delete tasks SECOND (parent records)
+    const deletedTasksCount = await EmployeeTasks.destroy({
+      where: { employee_id },
+      transaction
+    });
+    
+    console.log(`✅ Deleted ${deletedTasksCount} employee task(s)`);
+  } else {
+    console.log('ℹ️ No employee tasks found');
+  }
+} catch (err) {
+  console.log('⚠️ Error deleting employee tasks:', err.message);
+  throw err; // Re-throw to trigger rollback
+}
+
+// 11. ✅ Delete Employee Leave Requests
+try {
+  const EmployeeLeaveRequest = require('../models/EmployeeLeaveRequest');
+  const EmployeeLeaveRequestCount = await EmployeeLeaveRequest.destroy({
+    where: { employee_id },
+    transaction
+  });
+  if (EmployeeLeaveRequestCount > 0) {
+    console.log(`✅ Deleted ${EmployeeLeaveRequestCount} employee leave request(s)`);
+  } else {
+    console.log('ℹ️ No employee leave requests found');
+  }
+} catch (err) {
+  console.log('ℹ️ No employee leave requests found or error:', err.message);
+}
+
+    // ========================================
+    // ADD MORE CHILD TABLES HERE IF NEEDED
+    // ========================================
+    // If you discover more foreign key constraints, add them here following the same pattern:
+    /*
+    try {
+      const SomeOtherModel = require('../models/SomeOtherModel');
+      await SomeOtherModel.destroy({
+        where: { employee_id },
+        transaction
+      });
+      console.log('✅ Deleted some other model records');
+    } catch (err) {
+      console.log('ℹ️ No some other model records found');
+    }
+    */
 
     // ========================================
     // FINALLY DELETE THE EMPLOYEE
@@ -518,7 +574,7 @@ const deleteEmployee = async (employee_id) => {
       transaction
     });
 
-    if (deletedCount === 0) {
+    if (deletedCount === 0) { 
       throw new CustomError('Employee not found', 404);
     }
 
@@ -533,7 +589,7 @@ const deleteEmployee = async (employee_id) => {
     return { 
       success: true,
       deletedCount,
-      message: 'Employee and all related records (including files) deleted successfully'
+      message: 'Employee and all related records (including tasks and files) deleted successfully'
     };
 
   } catch (error) {
@@ -542,7 +598,6 @@ const deleteEmployee = async (employee_id) => {
     throw error;
   }
 };
-
 
   /**
    * Get all employees with employment details and related lookups

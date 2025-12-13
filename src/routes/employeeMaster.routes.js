@@ -24,7 +24,7 @@ router.post('/employee/add', validate(addEmployeeNestedSchema), employeeMasterCo
 router.post('/employee/update', validate(updateEmployeeNestedSchema), employeeMasterController.update);
 
 // Delete employee
-router.delete('/employee/delete/:id', employeeMasterController.remove);
+router.delete('/employee/delete/:id', employeeMasterController.remove); 
 
 // Get employee by ID
 router.get('/employee/:id', employeeMasterController.getById);

@@ -387,40 +387,6 @@ const updateDocumentChecklist = async (files, data) => {
   return await EmployeeDocumentChecklist.findByPk(data.checklist_id);
 };
 
-// Delete document checklist
-// const deleteDocumentChecklist = async (checklist_id) => {
-//   // First get the checklist to access file URLs
-//   const checklist = await EmployeeDocumentChecklist.findByPk(checklist_id);
-//   if (!checklist) {
-//     throw new CustomError('Document checklist not found. It may have already been deleted.', 404);
-//   }
-
-//   // Get all file URLs from the checklist
-//   const fileFields = [
-//     'resume_url', 'passport_size_photo_url', 'pan_card_url', 'aadhaar_card_url',
-//     'passport_url', 'tenth_marks_card_url', 'twelfth_marks_card_url',
-//     'degree_marks_card_certificate_url', 'master_marks_card_certificate_url',
-//     'current_local_address_proof_url', 'permanent_address_proof_url',
-//     'experience_letter_url', 'relieving_letter_url', 'last_3months_payslip_url',
-//     'signed_offer_letter_url', 'cheque_for_trainee_url', 'medical_certificate_for_trainee_url'
-//   ];
-
-//   // Delete the database record
-//   const deletedCount = await EmployeeDocumentChecklist.destroy({
-//     where: { checklist_id }
-//   });
-
-//   if (deletedCount === 0) {
-//     throw new CustomError('Document checklist not found. It may have already been deleted.', 404);
-//   }
-
-//   // Delete associated files after successful database deletion
-//   fileFields.forEach(field => {
-//     if (checklist[field]) {
-//       deleteOldFile(checklist[field]);
-//     }
-//   });
-// };
 
 
 // ✅ COMPLETE deleteDocumentChecklist function
@@ -559,205 +525,7 @@ const deleteDocumentChecklist = async (checklist_id) => {
 };
 
 
-/**
- * Delete document checklist by employee ID (for cascade delete when employee is deleted)
- * This function deletes both the database record AND the physical files
- */
-// const deleteDocumentChecklistByEmployeeId = async (employee_id) => {
-//   console.log(`\n🔍 Looking for document checklist for employee_id: ${employee_id}`);
-  
-//   // First get the checklist to access file URLs
-//   const checklist = await EmployeeDocumentChecklist.findOne({
-//     where: { employee_id }
-//   });
-  
-//   if (!checklist) {
-//     console.log(`ℹ️ No document checklist found for employee_id: ${employee_id}`);
-//     return { deleted: false, message: 'No checklist found' };
-//   }
 
-//   console.log(`📋 Found checklist ID: ${checklist.checklist_id}`);
-
-//   // Get all file URLs from the checklist
-//   const fileFields = [
-//     'resume_url',
-//     'signed_offer_letter_url',
-//     'cheque_for_trainee_url',
-//     'medical_certificate_for_trainee_url',
-//     'pan_card_url',
-//     'aadhaar_card_url',
-//     'passport_url',
-//     'tenth_marks_card_url',
-//     'twelfth_marks_card_url',
-//     'passport_size_photo_url',
-//     'degree_marks_card_certificate_url',
-//     'master_marks_card_certificate_url',
-//     'current_local_address_proof_url',
-//     'permanent_address_proof_url',
-//     'experience_letter_url',
-//     'relieving_letter_url',
-//     'last_3months_payslip_url'
-//   ];
-
-//   // Collect all file URLs to delete
-//   const filesToDelete = [];
-//   fileFields.forEach(field => {
-//     const fileUrl = checklist[field];
-//     if (fileUrl) {
-//       if (Array.isArray(fileUrl)) {
-//         filesToDelete.push(...fileUrl);
-//       } else {
-//         filesToDelete.push(fileUrl);
-//       }
-//     }
-//   });
-
-//   console.log(`📎 Found ${filesToDelete.length} files to delete`);
-
-//   // Delete the database record
-//   const deletedCount = await EmployeeDocumentChecklist.destroy({
-//     where: { employee_id }
-//   });
-
-//   if (deletedCount > 0) {
-//     console.log(`✅ Database record deleted for employee_id: ${employee_id}`);
-    
-//     // Delete associated files after successful database deletion
-//     let successCount = 0;
-//     let failCount = 0;
-
-//     filesToDelete.forEach((fileUrl) => {
-//       try {
-//         if (fileUrl && fileUrl.trim() !== '') {
-//           // Construct file path
-//           let filePath;
-//           if (fileUrl.startsWith('uploads/')) {
-//             filePath = path.join(UPLOADS_ROOT, fileUrl.replace('uploads/', ''));
-//           } else if (fileUrl.startsWith('uploads\\')) {
-//             filePath = path.join(UPLOADS_ROOT, fileUrl.replace('uploads\\', ''));
-//           } else {
-//             filePath = path.join(UPLOADS_ROOT, fileUrl);
-//           }
-          
-//           if (fs.existsSync(filePath)) {
-//             fs.unlinkSync(filePath);
-//             console.log(`   ✅ Deleted: ${path.basename(filePath)}`);
-//             successCount++;
-//           } else {
-//             console.log(`   ⚠️ Not found: ${path.basename(filePath)}`);
-//             failCount++;
-//           }
-//         }
-//       } catch (error) {
-//         console.error(`   ❌ Error deleting file: ${error.message}`);
-//         failCount++;
-//       }
-//     });
-
-//     console.log(`\n📊 Files deleted: ${successCount}, Failed: ${failCount}`);
-    
-//     return { 
-//       deleted: true, 
-//       message: `Checklist and ${successCount} files deleted successfully`,
-//       filesDeleted: successCount,
-//       filesFailed: failCount
-//     };
-//   }
-
-//   return { deleted: false, message: 'Failed to delete checklist' };
-// };
-
-// Get all document checklists
-
-
-// const deleteDocumentChecklistByEmployeeId = async (employee_id) => {
-//   console.log(`\n🔍 Checking document checklist for employee_id: ${employee_id}`);
-
-//   // Fetch checklist
-//   const checklist = await EmployeeDocumentChecklist.findOne({
-//     where: { employee_id }
-//   });
-
-//   if (!checklist) {
-//     console.log(`ℹ️ No document checklist found.`);
-//     return { deleted: false, message: "No checklist found" };
-//   }
-
-//   console.log(`📋 Checklist found (ID: ${checklist.checklist_id})`);
-
-//   const fileFields = [
-//     'resume_url',
-//     'signed_offer_letter_url',
-//     'cheque_for_trainee_url',
-//     'medical_certificate_for_trainee_url',
-//     'pan_card_url',
-//     'aadhaar_card_url',
-//     'passport_url',
-//     'tenth_marks_card_url',
-//     'twelfth_marks_card_url',
-//     'passport_size_photo_url',
-//     'degree_marks_card_certificate_url',
-//     'master_marks_card_certificate_url',
-//     'current_local_address_proof_url',
-//     'permanent_address_proof_url',
-//     'experience_letter_url',
-//     'relieving_letter_url',
-//     'last_3months_payslip_url'
-//   ];
-
-//   // Extract all URLs from all fields
-//   let filesToDelete = [];
-
-//   fileFields.forEach(field => {
-//     const urls = extractFileUrls(checklist[field]);
-//     filesToDelete.push(...urls);
-//   });
-
-//   console.log(`📎 Total files to delete: ${filesToDelete.length}`);
-
-//   // Delete DB record
-//   const deletedCount = await EmployeeDocumentChecklist.destroy({
-//     where: { employee_id }
-//   });
-
-//   if (deletedCount === 0) {
-//     return { deleted: false, message: "Failed to delete checklist" };
-//   }
-
-//   console.log(`✅ Checklist row deleted successfully`);
-
-//   // Delete files
-//   let success = 0;
-//   let failed = 0;
-
-//   for (const url of filesToDelete) {
-//     try {
-//       let cleanUrl = url.replace(/^uploads[\\/]/, ""); // remove leading uploads/
-//       const filePath = path.join(UPLOADS_ROOT, cleanUrl);
-
-//       if (fs.existsSync(filePath)) {
-//         fs.unlinkSync(filePath);
-//         console.log(`   ✅ Deleted file: ${path.basename(filePath)}`);
-//         success++;
-//       } else {
-//         console.log(`   ⚠️ Not found: ${path.basename(filePath)}`);
-//         failed++;
-//       }
-//     } catch (err) {
-//       console.error(`   ❌ Error deleting file: ${err.message}`);
-//       failed++;
-//     }
-//   }
-
-//   console.log(`\n📊 Deleted: ${success}, Failed: ${failed}`);
-
-//   return {
-//     deleted: true,
-//     message: `Checklist and ${success} files deleted successfully`,
-//     filesDeleted: success,
-//     filesFailed: failed
-//   };
-// };
 
 
 const deleteDocumentChecklistByEmployeeId = async (employee_id) => {
@@ -814,10 +582,10 @@ const deleteDocumentChecklistByEmployeeId = async (employee_id) => {
   console.log(`✅ Checklist row deleted successfully`);
 
   let success = 0;
-  let failed = 0;
-
+  let failed = 0; 
+ 
   for (const url of filesToDelete) {
-    try {
+    try { 
       let clean = url.replace(/^uploads[\\/]/, "");
       const filePath = path.join(UPLOADS_ROOT, clean);
 
@@ -905,5 +673,5 @@ module.exports = {
   getAllDocumentChecklists,
   getDocumentChecklistById,
   getDocumentChecklistByEmployeeId,
-  generateDocumentUrl
+  generateDocumentUrl 
 };

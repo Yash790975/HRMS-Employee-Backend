@@ -42,7 +42,7 @@ const update = async (req, res, next) => {
       isException: true,
       statusCode,
       result: null,
-      message: err.message || 'Internal server error',
+      message: err.message || 'Internal server error', 
     }));
   }
 };
@@ -342,7 +342,7 @@ const changePassword = async (req, res, next) => {
 module.exports = {
   create,
   update,
-  remove,
+  remove, 
   getAll,
   getById,
   getByCode,

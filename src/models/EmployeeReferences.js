@@ -6,7 +6,7 @@ const EmployeeReferences = sequelize.define('EmployeeReferences', {
   reference_id: {
     type: DataTypes.BIGINT,
     autoIncrement: true,
-    primaryKey: true
+    primaryKey: true 
   },
   employee_id: {
     type: DataTypes.BIGINT,

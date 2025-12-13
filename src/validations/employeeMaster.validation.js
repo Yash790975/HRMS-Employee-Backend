@@ -112,10 +112,10 @@ const employeeMasterSchema = Joi.object({
 
   password: Joi.string()
     .min(8)
-    .required()
+    // .required()
     .messages({
       'string.min': 'Password must be at least 8 characters long',
-      'any.required': 'Password is required'
+      // 'any.required': 'Password is required'
   }),
 
   nationality: Joi.string().max(50).required().messages({
